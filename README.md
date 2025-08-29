@@ -1,4 +1,4 @@
-# Vitrine — Projeto Final do Módulo I de Angular
+# Vitrine — Projeto Final de Angular - Módulo I 
 
 SPA simples construída com Angular (standalone) e Bootstrap. Funcionalidades:
 - Vitrine (lista de produtos) com busca reativa
