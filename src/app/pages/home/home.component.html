@@ -1,0 +1,29 @@
+@if (successMsg()) {
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>{{ successMsg() }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+}
+
+<section class="mb-3">
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input class="form-control" [formControl]="search" placeholder="Buscar produtos..." />
+  </div>
+</section>
+
+@if (filtered$ | async; as list) {
+  @if (list.length === 0) {
+    <p class="text-muted">Nenhum produto encontrado.</p>
+  } @else {
+    <div class="row g-3">
+      @for (p of list; track p.id) {
+        <div class="col-12 col-sm-6 col-lg-4">
+          <app-card-product [product]="p"></app-card-product>
+        </div>
+      }
+    </div>
+  }
+} @else {
+  <p>Carregando...</p>
+}

@@ -1,0 +1,32 @@
+<form class="row g-3" [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="col-12">
+    <label class="form-label">Nome Completo</label>
+    <input class="form-control" formControlName="nome" placeholder="Seu nome">
+    @if (f['nome'].touched && f['nome'].invalid) {
+      <div class="text-danger small mt-1">Informe pelo menos 3 caracteres.</div>
+    }
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">E-mail</label>
+    <input class="form-control" formControlName="email" placeholder="email@exemplo.com">
+    @if (f['email'].touched && f['email'].invalid) {
+      <div class="text-danger small mt-1">E-mail inválido.</div>
+    }
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Endereço</label>
+    <input class="form-control" formControlName="endereco" placeholder="Rua, número, bairro">
+    @if (f['endereco'].touched && f['endereco'].invalid) {
+      <div class="text-danger small mt-1">Endereço obrigatório (mín. 5 chars).</div>
+    }
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-success" type="submit" [disabled]="form.invalid">
+      Finalizar Compra
+    </button>
+  </div>
+</form>
